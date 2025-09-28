@@ -3,3 +3,11 @@ function getComputerChoice() {
 }
 
 // console.log(getComputerChoice());
+
+function getHumanChoice() {
+    // const dict = {"rock": 0, "paper": 1, "scissors": 2};
+    // return ["rock", "paper", "scissors"][dict[prompt("Please choose rock, paper, or scissors?")]];
+    return prompt("Please choose rock, paper, or scissors?");
+}
+
+// console.log(getUserChoice());
