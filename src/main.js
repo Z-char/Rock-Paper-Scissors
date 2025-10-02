@@ -28,8 +28,8 @@ let humanScore = 0, computerScore = 0;
         }
     }
 }();
-function playGame() {
-    const humanChoice = getHumanChoice(), computerChoice = getComputerChoice();
+function playGame(choice) {
+    const humanChoice = choice, computerChoice = getComputerChoice();
     playRound(humanChoice, computerChoice);
 }
 
