@@ -13,9 +13,11 @@ function getHumanChoice() {
 // console.log(getUserChoice());
 
 const playRound = function() {
-let humanScore = 0, computerScore = 0;
+    let humanScore = 0, computerScore = 0;
+    let finish = false;
     const dict = {"rock": 0, "paper": 1, "scissors": 2};
     return function(humanChoice, computerChoice) {
+        if (finish) return;
         const humanChoiceNumber = dict[humanChoice], computerChoiceNumber = dict[computerChoice];
         if (humanChoiceNumber === computerChoiceNumber) {
             console.log("Draw!");
@@ -26,19 +28,21 @@ let humanScore = 0, computerScore = 0;
             console.log("You Lose!");
             computerScore += 1;
         }
+        document.querySelector("#yourScore").innerHTML = humanScore;
+        document.querySelector("#comScore").innerHTML = computerScore;
         if (humanScore === 5) {
             let u = document.querySelector("#winner");
-            u.innerHTML = "You";
+            u.innerHTML = "You Win!";
             u.hidden = false;
+            finish = true;
             return;
         } else if (computerScore === 5) {
             let u = document.querySelector("#winner");
-            u.innerHTML = "Computer";
+            u.innerHTML = "Computer Win!";
             u.hidden = false;
+            finish = true;
             return;
         }
-        document.querySelector("#yourScore").innerHTML = humanScore;
-        document.querySelector("#comScore").innerHTML = computerScore;
     }
 }();
 function playGame(choice) {
