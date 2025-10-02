@@ -33,8 +33,6 @@ function playGame(choice) {
     playRound(humanChoice, computerChoice);
 }
 
-playGame();
-
 ["paper", "rock", "scissors"].forEach(choice => {
     document.querySelector(`#${choice}`).addEventListener("click", () => {
         playGame(choice);
