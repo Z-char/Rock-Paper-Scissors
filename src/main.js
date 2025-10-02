@@ -26,6 +26,17 @@ let humanScore = 0, computerScore = 0;
             console.log("You Lose!");
             computerScore += 1;
         }
+        if (humanScore === 5) {
+            let u = document.querySelector("#winner");
+            u.innerHTML = "You";
+            u.hidden = false;
+            return;
+        } else if (computerScore === 5) {
+            let u = document.querySelector("#winner");
+            u.innerHTML = "Computer";
+            u.hidden = false;
+            return;
+        }
         document.querySelector("#yourScore").innerHTML = humanScore;
         document.querySelector("#comScore").innerHTML = computerScore;
     }
