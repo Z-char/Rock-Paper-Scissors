@@ -34,3 +34,9 @@ function playGame() {
 }
 
 playGame();
+
+["paper", "rock", "scissors"].forEach(choice => {
+    document.querySelector(`#${choice}`).addEventListener("click", () => {
+        playGame(choice);
+    });
+});
