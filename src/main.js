@@ -26,6 +26,8 @@ let humanScore = 0, computerScore = 0;
             console.log("You Lose!");
             computerScore += 1;
         }
+        document.querySelector("#yourScore").innerHTML = humanScore;
+        document.querySelector("#comScore").innerHTML = computerScore;
     }
 }();
 function playGame(choice) {
